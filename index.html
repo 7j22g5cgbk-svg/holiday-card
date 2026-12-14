@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Holidays</title>
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(assets/SourceSans3-Regular.ttf) format("truetype")}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(assets/SourceSans3-Semibold.ttf) format("truetype")}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{text-shadow:0 1px 18px rgba(10,16,32,.55);font-family:"Source Sans 3",system-ui,sans-serif;color:#fff;background:#1b2437 url(assets/bg-full.jpg) center 30%/cover no-repeat;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(14,22,40,.55) 0%,rgba(14,22,40,.4) 50%,rgba(14,22,40,0) 85%)}
+main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 7vw 18vh;max-width:52rem;margin:0 auto;text-align:center;gap:1.4rem}
+.to{font-size:clamp(1.1rem,3.6vw,1.35rem);opacity:.85}
+h1{font-weight:600;font-size:clamp(2.2rem,9vw,4.2rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
+.line{font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.45;opacity:.92;max-width:28rem;margin:0 auto}
+.sign{font-size:clamp(1rem,3.6vw,1.2rem);opacity:.85;margin-top:.6rem}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main>*{animation:in 1.6s ease both}
+main>:nth-child(2){animation-delay:.4s}main>:nth-child(3){animation-delay:.9s}main>:nth-child(4){animation-delay:1.4s}
+@keyframes in{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){main>*{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <p class="to" id="to">Hello,</p>
+  <h1>Happy Holidays and a Happy New Year!</h1>
+  <p class="line">May the days ahead be calm, bright and full of good people.</p>
+  <p class="sign">Warm wishes,<br>Nicole</p>
+</main>
+<canvas id="snow" aria-hidden="true"></canvas>
+<script>
+// name from ?n= ; textContent keeps special characters safe
+var n=(new URLSearchParams(location.search).get("n")||"").trim().slice(0,60);
+document.getElementById("to").textContent=n?"Dear "+n+",":"Hello,";
+
+// slow snowfall, skipped when the visitor prefers reduced motion
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var c=document.getElementById("snow"),x=c.getContext("2d"),f=[],W,H,d=Math.min(devicePixelRatio||1,2);
+  function size(){W=c.width=innerWidth*d;H=c.height=innerHeight*d}
+  size();addEventListener("resize",size);
+  for(var i=0;i<70;i++)f.push({x:Math.random(),y:Math.random(),r:(.6+Math.random()*1.8)*d,s:.015+Math.random()*.04,p:Math.random()*6});
+  (function tick(t){
+    x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.75)";
+    f.forEach(function(p){
+      p.y+=p.s/60;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
+      x.beginPath();x.arc((p.x+Math.sin(t/4000+p.p)*.015)*W,p.y*H,p.r,0,6.3);x.fill()
+    });
+    requestAnimationFrame(tick)
+  })(0)
+}
+</script>
+</body>
+</html>
