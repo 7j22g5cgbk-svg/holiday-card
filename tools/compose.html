@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Josefin Sans";font-weight:100 700;src:url(../assets/JosefinSans.ttf) format("truetype")}
+*{box-sizing:border-box;margin:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#2b2d2e}
+body{font-family:"Josefin Sans",sans-serif;color:#d6b96f;position:relative}
+#stone{position:absolute;inset:0;width:100%;height:100%}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.05),rgba(0,0,0,.5) 100%)}
+.card{position:absolute;aspect-ratio:800/1120;container-type:inline-size;
+ filter:drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.55)) drop-shadow(1.6cqw 3.2cqw 3.6cqw rgba(0,0,0,.5))}
+.card img{position:absolute;inset:0;width:100%;height:100%}
+.txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:40%}
+.cover h1{font-weight:600;font-size:4.7cqw;line-height:1.55;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
+.cover h1.long{font-size:4.1cqw}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16cqw}
+.page .to{font-size:4.8cqw;letter-spacing:.06em;margin-bottom:5cqw}
+.page .msg{font-size:5.1cqw;line-height:1.55;letter-spacing:.02em;margin-bottom:7cqw;text-wrap:balance}
+.page .sign{font-size:3.4cqw;letter-spacing:.28em;line-height:2;text-transform:uppercase;font-weight:600}
+</style></head>
+<body>
+<img id="stone" alt="">
+<div class="shade"></div>
+<script src="../assets/texts.js"></script>
+<script>
+// ?w=1200&h=630&layout=og|cover|inside&l=en&t=both|friend|client
+var q=new URLSearchParams(location.search),W=+q.get("w"),H=+q.get("h"),L=q.get("layout"),
+    X=TEXTS[q.get("l")||"en"][q.get("t")||"both"];
+var svg="<svg xmlns='http://www.w3.org/2000/svg' width='"+W+"' height='"+H+"'><filter id='s' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.005 .008' numOctaves='5' seed='9' result='n'/><feDiffuseLighting in='n' surfaceScale='7' diffuseConstant='1' lighting-color='#707272'><feDistantLight azimuth='225' elevation='52'/></feDiffuseLighting></filter><rect width='100%' height='100%' filter='url(#s)'/></svg>";
+document.getElementById("stone").src="data:image/svg+xml,"+encodeURIComponent(svg);
+
+function el(t,c,txt){var e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function lines(p,arr,br){arr.forEach(function(w,i){if(i)p.appendChild(document.createElement("br"));p.appendChild(document.createTextNode(w))})}
+function cover(){
+  var d=el("div","card"),img=el("img");img.src="../assets/card.svg";d.appendChild(img);
+  var t=el("div","txt cover"),h=el("h1");var w=X.h.split(" ");lines(h,w);
+  if(Math.max.apply(null,w.map(function(x){return x.length}))>8)h.className="long";
+  t.appendChild(h);d.appendChild(t);return d}
+function inside(){
+  var d=el("div","card"),img=el("img");img.src="../assets/card-inside.svg";d.appendChild(img);
+  var p=el("div","page");p.appendChild(el("p","msg",X.m));
+  var s=el("p","sign");lines(s,X.s);p.appendChild(s);d.appendChild(p);return d}
+function place(d,w,cx,cy,rot){d.style.width=w+"px";d.style.left=(cx-w/2)+"px";d.style.top=(cy-w*1.4/2)+"px";d.style.transform="rotate("+rot+"deg)";document.body.appendChild(d)}
+if(L==="og"){place(cover(),372,385,318,-3.5);place(inside(),372,830,312,3)}
+else if(L==="cover"){place(cover(),800,540,675,-2.5)}
+else{place(inside(),800,540,675,2)}
+</script></body></html>
