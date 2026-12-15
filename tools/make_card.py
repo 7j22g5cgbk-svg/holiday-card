@@ -14,23 +14,23 @@ def arc_path(cx,yb,r):
     return f'M{cx-r:.1f} {yb:.1f}A{r:.1f} {r:.1f} 0 0 1 {cx+r:.1f} {yb:.1f}'
 
 def scale(cx,yb):
-    """One scale: green fill (hides what is behind), ring bands, sunburst, diamond."""
-    g=[f'<path d="{arc_path(cx,yb,R)}Z" fill="{GREEN}" stroke="none"/>',
-       f'<path d="{arc_path(cx,yb,R)}Z" fill="url(#glow)" stroke="none"/>']
-    # outer ring band (the flowing line, now a clean arch)
-    for i,f in enumerate((1.0,.945,.89,.835,.78)):
-        cls=' class="thick"' if i==0 else ''
-        g.append(f'<path{cls} d="{arc_path(cx,yb,R*f)}"/>')
-    # sunburst between the band and the core
-    for n in range(1,40):
-        a=math.pi*n/40
-        r0=R*(.5 if n%2 else .56); r1=R*.72
-        g.append(f'<line x1="{cx-math.cos(a)*r0:.1f}" y1="{yb-math.sin(a)*r0:.1f}" x2="{cx-math.cos(a)*r1:.1f}" y2="{yb-math.sin(a)*r1:.1f}"/>')
-    for f in (.72,.46,.39,.32,.25):
-        g.append(f'<path d="{arc_path(cx,yb,R*f)}"/>')
-    d=11
-    g.append(f'<polygon class="fill" points="{cx:.1f},{yb-d*1.6:.1f} {cx+d:.1f},{yb:.1f} {cx:.1f},{yb+d*1.6:.1f} {cx-d:.1f},{yb:.1f}"/>')
-    return ''.join(g)
+    """One scale: green fill (hides what is behind), ring bands, sunburst, diamond.
+    Strokes are merged into a few paths (pathLength=1) so the page can draw them in."""
+    d=math.hypot(cx-400,yb-560)
+    delay=.6+d/760*1.4
+    band=''.join(arc_path(cx,yb,R*f) for f in (.945,.89,.835,.78))
+    rays=''.join(f'M{cx-math.cos(a)*r0:.1f} {yb-math.sin(a)*r0:.1f}L{cx-math.cos(a)*R*.72:.1f} {yb-math.sin(a)*R*.72:.1f}'
+                 for a,r0 in ((math.pi*n/40,R*(.5 if n%2 else .56)) for n in range(1,40)))
+    inner=''.join(arc_path(cx,yb,R*f) for f in (.72,.46,.39,.32,.25))
+    dd=11
+    return (f'<g class="sc" style="--d:{delay:.2f}s">'
+        f'<path d="{arc_path(cx,yb,R)}Z" fill="{GREEN}" stroke="none"/>'
+        f'<path d="{arc_path(cx,yb,R)}Z" fill="url(#glow)" stroke="none"/>'
+        f'<path class="ln thick" pathLength="1" d="{arc_path(cx,yb,R)}"/>'
+        f'<path class="ln" pathLength="1" d="{band}"/>'
+        f'<path class="ln" pathLength="1" d="{rays}"/>'
+        f'<path class="ln" pathLength="1" d="{inner}"/>'
+        f'<polygon class="fill dia" points="{cx:.1f},{yb-dd*1.6:.1f} {cx+dd:.1f},{yb:.1f} {cx:.1f},{yb+dd*1.6:.1f} {cx-dd:.1f},{yb:.1f}"/></g>')
 
 scales=[]
 k=0
@@ -62,7 +62,7 @@ defs='''<defs>
 paper=f'''<rect x="14" y="14" width="{W-28}" height="{H-28}" fill="{GREEN}" filter="url(#deckle)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" fill="url(#glow)"/>'''
 grain='<rect x="22" y="22" width="%d" height="%d" filter="url(#grain)"/>' % (W-44,H-44)
-border=f'<rect x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="4"/>'
+border=f'<rect class="ln" pathLength="1" style="--d:0s" x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="4"/>'
 
 cover=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{defs}
 {paper}
@@ -73,8 +73,8 @@ cover=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{defs}
 <ellipse cx="400" cy="560" rx="181" ry="231" fill="{GREEN}"/>
 <ellipse cx="400" cy="560" rx="181" ry="231" fill="url(#glow)"/>
 <g clip-path="url(#oval)"><rect x="200" y="320" width="400" height="480" filter="url(#grain)"/></g>
-<ellipse cx="400" cy="560" rx="172" ry="222" fill="none" stroke="{GOLD}" stroke-width="4"/>
-<ellipse cx="400" cy="560" rx="163" ry="213" fill="none" stroke="{GOLD}" stroke-width="1.8"/>
+<ellipse class="ln" pathLength="1" style="--d:.2s" cx="400" cy="560" rx="172" ry="222" fill="none" stroke="{GOLD}" stroke-width="4"/>
+<ellipse class="ln" pathLength="1" style="--d:.4s" cx="400" cy="560" rx="163" ry="213" fill="none" stroke="{GOLD}" stroke-width="1.8"/>
 {border}
 </svg>'''
 open('assets/card.svg','w').write(cover)
