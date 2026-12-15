@@ -9,49 +9,54 @@
 @font-face{font-family:"Source Sans 3";font-weight:600;src:url(assets/SourceSans3-Semibold.ttf) format("truetype")}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:"Source Sans 3",system-ui,sans-serif;color:#f4ecd6;background:#0e3b2c url(assets/bg-guilloche.svg) center top/cover no-repeat;overflow:hidden}
-body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 34%,rgba(10,42,31,.6) 0%,rgba(10,42,31,.4) 30%,rgba(10,42,31,0) 62%)}
-main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding:13vh 7vw 0;max-width:52rem;margin:0 auto;text-align:center;gap:1.4rem}
-.to{font-size:clamp(1.1rem,3.6vw,1.35rem);opacity:.85}
-h1{color:#f0d68e;font-weight:600;font-size:clamp(2.2rem,9vw,4.2rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
-.line{font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.45;opacity:.92;max-width:28rem;margin:0 auto}
-.sign{font-size:clamp(1rem,3.6vw,1.2rem);opacity:.85;margin-top:.6rem}
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-main>*{animation:in 1.6s ease both}
-main>:nth-child(2){animation-delay:.4s}main>:nth-child(3){animation-delay:.9s}main>:nth-child(4){animation-delay:1.4s}
-@keyframes in{from{opacity:0}}
-@media(min-aspect-ratio:1/1){body{background-position:center 9%}main{justify-content:center;padding-top:0;gap:1rem}h1{font-size:clamp(2.2rem,5vw,3.6rem)}}
-@media(prefers-reduced-motion:reduce){main>*{animation:none}}
+body{font-family:"Source Sans 3",system-ui,sans-serif;color:#d6b96f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 -.15'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 35%,#5a5d5e 0%,#3b3d3f 55%,#262829 100%);
+ background-blend-mode:soft-light,normal}
+.card{position:relative;width:min(88vw,calc(88svh*800/1120));aspect-ratio:800/1120;container-type:inline-size;cursor:pointer;
+ filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.35)) drop-shadow(0 3cqw 5cqw rgba(0,0,0,.45));border:0;background:none;padding:0;color:inherit;font:inherit}
+.card img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.face{position:absolute;inset:0;transition:opacity .9s ease,transform .9s ease}
+.inside{opacity:0;transform:scale(.97);pointer-events:none}
+.open .front{opacity:0;transform:scale(1.03);pointer-events:none}
+.open .inside{opacity:1;transform:none}
+.txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:40%}
+.cover .to{font-size:3.4cqw;color:#c9a85c;margin-bottom:2.6cqw}
+.cover h1{font-weight:600;font-size:4.7cqw;line-height:1.5;letter-spacing:.24em;margin-right:-.24em}
+.cover .tap{margin-top:3.6cqw;font-size:2.6cqw;letter-spacing:.14em;color:#c9a85c;opacity:.85}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16cqw}
+.page .to{font-size:4.4cqw;margin-bottom:5cqw}
+.page .msg{font-size:4.9cqw;line-height:1.5;margin-bottom:7cqw}
+.page .sign{font-size:3.3cqw;letter-spacing:.2em;line-height:1.9;text-transform:uppercase;font-weight:600}
+@media(prefers-reduced-motion:reduce){.face{transition:none}}
 </style>
 </head>
 <body>
-<main>
-  <p class="to" id="to">Hello,</p>
-  <h1>Happy Holidays and a Happy New Year!</h1>
-  <p class="line">May the days ahead be calm, bright and full of good people.</p>
-  <p class="sign">Warm wishes,<br>Nicole</p>
-</main>
-<canvas id="snow" aria-hidden="true"></canvas>
+<button class="card" id="card" aria-label="Open the card">
+  <div class="face front">
+    <img src="assets/card.svg" alt="">
+    <div class="txt cover">
+      <p class="to" id="to">Hello,</p>
+      <h1>HAPPY<br>HOLIDAYS</h1>
+    </div>
+  </div>
+  <div class="face inside">
+    <img src="assets/card-inside.svg" alt="">
+    <div class="page">
+      <p class="to" id="to2">Hello,</p>
+      <p class="msg">May the days ahead be calm, bright and full of good people.</p>
+      <p class="sign">Warm wishes,<br>Nicole</p>
+    </div>
+  </div>
+</button>
 <script>
-// name from ?n= ; textContent keeps special characters safe
 var n=(new URLSearchParams(location.search).get("n")||"").trim().slice(0,60);
-document.getElementById("to").textContent=n?"Dear "+n+",":"Hello,";
-
-// slow snowfall, skipped when the visitor prefers reduced motion
-if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
-  var c=document.getElementById("snow"),x=c.getContext("2d"),f=[],W,H,d=Math.min(devicePixelRatio||1,2);
-  function size(){W=c.width=innerWidth*d;H=c.height=innerHeight*d}
-  size();addEventListener("resize",size);
-  for(var i=0;i<70;i++)f.push({x:Math.random(),y:Math.random(),r:(.6+Math.random()*1.8)*d,s:.015+Math.random()*.04,p:Math.random()*6});
-  (function tick(t){
-    x.clearRect(0,0,W,H);x.fillStyle="rgba(255,255,255,.95)";x.shadowColor="rgba(0,0,0,.25)";x.shadowBlur=4*d;
-    f.forEach(function(p){
-      p.y+=p.s/60;if(p.y>1.02){p.y=-.02;p.x=Math.random()}
-      x.beginPath();x.arc((p.x+Math.sin(t/4000+p.p)*.015)*W,p.y*H,p.r,0,6.3);x.fill()
-    });
-    requestAnimationFrame(tick)
-  })(0)
-}
+var t=n?"Dear "+n+",":"Hello,";
+document.getElementById("to").textContent=t;document.getElementById("to2").textContent=t;
+var c=document.getElementById("card");
+c.onclick=function(){c.classList.toggle("open")};
+if(location.hash==="#open")c.classList.add("open");
 </script>
 </body>
 </html>
