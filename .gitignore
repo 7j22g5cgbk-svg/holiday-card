@@ -2,3 +2,5 @@ shots/
 *.bak-*
 .DS_Store
 reference/
+recipients.csv
+links.csv
