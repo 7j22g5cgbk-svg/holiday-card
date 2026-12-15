@@ -37,6 +37,8 @@ body{font-family:"Josefin Sans",system-ui,sans-serif;color:#d6b96f;display:flex;
 .open .page{opacity:1}
 .txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:40%}
 .cover .to{font-size:3.6cqw;letter-spacing:.06em;color:#c9a85c;margin-bottom:2.6cqw;text-wrap:balance}
+.cover .to.sm{font-size:3cqw;letter-spacing:.03em}
+.cover .to.xs{font-size:2.6cqw;letter-spacing:.02em;line-height:1.35}
 .cover h1{font-weight:600;font-size:4.7cqw;line-height:1.55;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
 .cover h1.long{font-size:4.1cqw}
 .page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16cqw}
@@ -161,6 +163,7 @@ body{font-family:"Josefin Sans",system-ui,sans-serif;color:#d6b96f;display:flex;
   document.documentElement.lang=r.l;document.title=X.title;
   // textContent / text nodes only: a name can never inject markup
   var hi=X.hi(r.n);$("to").textContent=hi;$("to2").textContent=hi;
+  $("to").className=hi.length>26?"to xs":hi.length>16?"to sm":"to"; // keep long greetings inside the oval
   var words=X.h.split(" "),h=$("h");
   words.forEach(function(w,i){if(i)h.appendChild(document.createElement("br"));h.appendChild(document.createTextNode(w))});
   if(Math.max.apply(null,words.map(function(w){return w.length}))>8)h.className="long";
