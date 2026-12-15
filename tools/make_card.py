@@ -9,11 +9,19 @@ R=86                                        # fan radius
 GOLD='url(#gold)'
 body=[]
 
-# ribbons: 5 wavy bands of 3 fine lines, neighbours in antiphase
+ARCH=46                                      # arc height of each ribbon segment
+L=P/2; RAD=(L*L/4+ARCH*ARCH)/(2*ARCH)
+def arc(i,y):
+    """Ribbon offset: pointed ogee made of circular arcs with sharp cusps."""
+    u=(y-TOP)%P; seg=int(u//L); t=u-seg*L
+    sign=(1 if seg==0 else -1)*(1 if i%2==0 else -1)
+    return sign*(math.sqrt(max(RAD*RAD-(t-L/2)**2,0))-(RAD-ARCH))
+
+# ribbons: 5 pointed-arch bands, neighbours in antiphase
 for i in range(5):
     X=LEFT+i*CW
     for off in (-10.8,-7.2,-3.6,0,3.6,7.2,10.8):
-        pts=' '.join(f'{X+off+A*math.sin(2*math.pi*(y-TOP)/P+i*math.pi):.1f},{y}' for y in range(TOP-8,BOT+12,4))
+        pts=' '.join(f'{X+off+arc(i,y):.1f},{y}' for y in range(TOP-8,BOT+12,3))
         body.append(f'<polyline points="{pts}"/>')
 
 # fans + diamonds, half-drop between neighbouring cells
