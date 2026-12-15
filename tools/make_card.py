@@ -95,7 +95,7 @@ inside=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">{defs}
 <rect x="22" y="22" width="{W-44}" height="{H-44}" fill="url(#glow)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" filter="url(#grain)"/>
 <style>.fill{{fill:{GOLD};stroke:none}}</style>
-<g fill="none" stroke="{GOLD}" stroke-width="1.7" stroke-linecap="round">{''.join(orn)}</g>
-<rect x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="2.2"/>
+<g fill="none" stroke="{GOLD}" stroke-width="2.2" stroke-linecap="round">{''.join(orn)}</g>
+<rect x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="4"/>
 </svg>'''
 open('assets/card-inside.svg','w').write(inside)
