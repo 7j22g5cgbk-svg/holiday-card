@@ -38,13 +38,14 @@ for i in range(4):
         for f in (.2,.3):
             r=R*f
             fans.append(f'<path d="M{cx-r:.1f} {yp+16:.1f}A{r:.1f} {r:.1f} 0 0 1 {cx+r:.1f} {yp+16:.1f}"/>')
-        d=8
+        fans.append(f'<path class="thick" d="M{cx-R*.62:.1f} {yb:.1f}A{R*.62:.1f} {R*.62:.1f} 0 0 1 {cx+R*.62:.1f} {yb:.1f}"/>')
+        d=11
         fans.append(f'<polygon class="fill" points="{cx:.1f},{yb-d*1.5:.1f} {cx+d:.1f},{yb:.1f} {cx:.1f},{yb+d*1.5:.1f} {cx-d:.1f},{yb:.1f}"/>')
 
 svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">
 <defs>
 <linearGradient id="gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="{H}">
-<stop offset="0" stop-color="#B8964C"/><stop offset=".28" stop-color="#DCC179"/><stop offset=".5" stop-color="#C9A85C"/><stop offset=".74" stop-color="#E4CC8A"/><stop offset="1" stop-color="#B08E47"/>
+<stop offset="0" stop-color="#C9A85C"/><stop offset=".28" stop-color="#EBD38E"/><stop offset=".5" stop-color="#D4B466"/><stop offset=".74" stop-color="#F2DFA3"/><stop offset="1" stop-color="#C4A257"/>
 </linearGradient>
 <radialGradient id="glow" cx="50%" cy="46%" r="65%"><stop offset="0" stop-color="#2E6650" stop-opacity=".55"/><stop offset="1" stop-color="#1E4636" stop-opacity="0"/></radialGradient>
 <filter id="deckle" x="-3%" y="-3%" width="106%" height="106%">
@@ -61,16 +62,16 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">
 <rect x="14" y="14" width="{W-28}" height="{H-28}" fill="#1E4636" filter="url(#deckle)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" fill="url(#glow)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" filter="url(#grain)"/>
-<g clip-path="url(#area)" fill="none" stroke="{GOLD}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#area)" fill="none" stroke="{GOLD}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 {chr(10).join(body)}
-<g stroke-width="1.15">{chr(10).join(fans)}</g>
+<g stroke-width="1.5">{chr(10).join(fans)}</g>
 </g>
-<style>.fill{{fill:{GOLD};stroke:none}}</style>
+<style>.fill{{fill:{GOLD};stroke:none}}.thick{{stroke-width:4.5}}</style>
 <ellipse cx="400" cy="560" rx="181" ry="231" fill="#1E4636"/>
 <g clip-path="url(#oval)"><rect x="200" y="320" width="400" height="480" filter="url(#grain)"/></g>
-<ellipse cx="400" cy="560" rx="172" ry="222" fill="none" stroke="{GOLD}" stroke-width="2.4"/>
-<ellipse cx="400" cy="560" rx="163" ry="213" fill="none" stroke="{GOLD}" stroke-width="1.2"/>
-<rect x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="2.2"/>
+<ellipse cx="400" cy="560" rx="172" ry="222" fill="none" stroke="{GOLD}" stroke-width="4"/>
+<ellipse cx="400" cy="560" rx="163" ry="213" fill="none" stroke="{GOLD}" stroke-width="1.8"/>
+<rect x="{LEFT-6}" y="{TOP-6}" width="{RIGHT-LEFT+12}" height="{BOT-TOP+12}" fill="none" stroke="{GOLD}" stroke-width="4"/>
 </svg>'''
 open('assets/card.svg','w').write(svg)
 
