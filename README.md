@@ -10,7 +10,7 @@ A holiday e-card: one link per person, a gold-on-green Art Deco card that draws 
 |---|---|---|
 | `n` name | any text (ü, é, apostrophes, spaces are fine) | "Hello," |
 | `l` language | `en`, `de` | `en` |
-| `t` tone | `friend`, `client` | neutral text |
+| `t` tone | `friend`, `client` | friend text |
 
 No tracking, no cookies, no analytics. Names live only in the link.
 
@@ -33,8 +33,24 @@ You need a free GitHub account. The site is public, so never put real names or n
 
 1. Copy `recipients.example.csv` to `recipients.csv` and fill in: name, language (`en`/`de`), tone (`friend`/`client`), channel (just a note for you).
 2. `python3 tools/make_links.py` prints one personal link per line and writes `links.csv`.
-3. Paste each link into WhatsApp, SMS or email. For email, use `email-snippet.html`: replace `{{LINK}}` with the person's link.
-4. No link at hand (or no internet)? Attach `assets/card-en.png` or `assets/card-de.png` (cover) or the `-inside` versions (message).
+3. Send each person their link (see below).
+
+### WhatsApp or SMS
+
+Paste the link into the chat. WhatsApp shows the card picture as a preview after a few seconds.
+
+### Email
+
+1. Open `email-snippet.html` in a text editor (TextEdit works). Use Find and Replace to change `{{LINK}}` into the person's link. Save a copy under a new name; keep the original untouched.
+2. Open that copy in Safari or Chrome. Select all (Cmd+A), copy (Cmd+C), paste into a new email in Apple Mail or Gmail.
+3. Write your own line above it, then send. Send one to yourself first.
+
+The reader sees the card picture, an "Open your card" button and the plain link. Any of them opens the animated card in the browser.
+The animation does not play inside the email. Outlook and some others hide pictures until the reader allows them; the button and link still work.
+
+### No link, or no internet
+
+Attach `assets/card-en.png` or `assets/card-de.png` (cover), or the `-inside` versions (message). They are still pictures with no name in them.
 
 ## Change the wording or look
 
