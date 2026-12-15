@@ -12,7 +12,7 @@ body=[]
 # ribbons: 5 wavy bands of 3 fine lines, neighbours in antiphase
 for i in range(5):
     X=LEFT+i*CW
-    for off in (-9,-4.5,0,4.5,9):
+    for off in (-10.8,-7.2,-3.6,0,3.6,7.2,10.8):
         pts=' '.join(f'{X+off+A*math.sin(2*math.pi*(y-TOP)/P+i*math.pi):.1f},{y}' for y in range(TOP-8,BOT+12,4))
         body.append(f'<polyline points="{pts}"/>')
 
@@ -24,15 +24,20 @@ for i in range(4):
     for k in range(-1,5):
         yb=base+k*P+40
         if yb-R>BOT or yb+14<TOP: continue
-        for f in (.3,.46,.62,.8,1):
+        for f in (.24,.32,.40,.48,.98,1.06):
             r=R*f
             fans.append(f'<path d="M{cx-r:.1f} {yb:.1f}A{r:.1f} {r:.1f} 0 0 1 {cx+r:.1f} {yb:.1f}"/>')
-        for n in range(1,18):
-            a=math.pi*n/18
-            fans.append(f'<line x1="{cx-math.cos(a)*R*.3:.1f}" y1="{yb-math.sin(a)*R*.3:.1f}" x2="{cx-math.cos(a)*R:.1f}" y2="{yb-math.sin(a)*R:.1f}"/>')
-        for f in (.34,.52):
+        for n in range(1,36):
+            a=math.pi*n/36
+            fans.append(f'<line x1="{cx-math.cos(a)*R*(.5 if n%2 else .62):.1f}" y1="{yb-math.sin(a)*R*(.5 if n%2 else .62):.1f}" x2="{cx-math.cos(a)*R*.96:.1f}" y2="{yb-math.sin(a)*R*.96:.1f}"/>')
+        for f in (.3,.42,.54,.66):
             r=R*f
             fans.append(f'<path d="M{cx-r:.1f} {yb:.1f}A{r:.1f} {r:.1f} 0 0 0 {cx+r:.1f} {yb:.1f}"/>')
+        yp=yb-40+P/2
+        fans.append(f'<polygon class="fill" points="{cx:.1f},{yp-8:.1f} {cx+5:.1f},{yp:.1f} {cx:.1f},{yp+8:.1f} {cx-5:.1f},{yp:.1f}"/>')
+        for f in (.2,.3):
+            r=R*f
+            fans.append(f'<path d="M{cx-r:.1f} {yp+16:.1f}A{r:.1f} {r:.1f} 0 0 1 {cx+r:.1f} {yp+16:.1f}"/>')
         d=8
         fans.append(f'<polygon class="fill" points="{cx:.1f},{yb-d*1.5:.1f} {cx+d:.1f},{yb:.1f} {cx:.1f},{yb+d*1.5:.1f} {cx-d:.1f},{yb:.1f}"/>')
 
@@ -56,9 +61,9 @@ svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}">
 <rect x="14" y="14" width="{W-28}" height="{H-28}" fill="#1E4636" filter="url(#deckle)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" fill="url(#glow)"/>
 <rect x="22" y="22" width="{W-44}" height="{H-44}" filter="url(#grain)"/>
-<g clip-path="url(#area)" fill="none" stroke="{GOLD}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+<g clip-path="url(#area)" fill="none" stroke="{GOLD}" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
 {chr(10).join(body)}
-<g stroke-width="1.5">{chr(10).join(fans)}</g>
+<g stroke-width="1.15">{chr(10).join(fans)}</g>
 </g>
 <style>.fill{{fill:{GOLD};stroke:none}}</style>
 <ellipse cx="400" cy="560" rx="181" ry="231" fill="#1E4636"/>
