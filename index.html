@@ -9,8 +9,8 @@
 @font-face{font-family:"Source Sans 3";font-weight:600;src:url(assets/SourceSans3-Semibold.ttf) format("truetype")}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
-body{font-family:"Source Sans 3",system-ui,sans-serif;color:#1c2a44;background:#dfe5ea url(assets/bg-full.jpg) center top/cover no-repeat;overflow:hidden}
-body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,.35) 40%,rgba(255,255,255,0) 65%)}
+body{font-family:"Source Sans 3",system-ui,sans-serif;color:#1c2a44;background:#dfe5ea url(assets/bg-guilloche.svg) center top/cover no-repeat;overflow:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 34%,rgba(246,249,252,.85) 0%,rgba(246,249,252,.6) 28%,rgba(246,249,252,0) 60%)}
 main{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-start;padding:13vh 7vw 0;max-width:52rem;margin:0 auto;text-align:center;gap:1.4rem}
 .to{font-size:clamp(1.1rem,3.6vw,1.35rem);opacity:.85}
 h1{font-weight:600;font-size:clamp(2.2rem,9vw,4.2rem);line-height:1.1;letter-spacing:-.01em;text-wrap:balance}
@@ -20,7 +20,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 main>*{animation:in 1.6s ease both}
 main>:nth-child(2){animation-delay:.4s}main>:nth-child(3){animation-delay:.9s}main>:nth-child(4){animation-delay:1.4s}
 @keyframes in{from{opacity:0}}
-@media(min-aspect-ratio:1/1){body{background-position:center 48%}main{padding-top:8vh;gap:1rem}h1{font-size:clamp(2.2rem,5vw,3.6rem)}}
+@media(min-aspect-ratio:1/1){body{background-position:center 9%}main{justify-content:center;padding-top:0;gap:1rem}h1{font-size:clamp(2.2rem,5vw,3.6rem)}}
 @media(prefers-reduced-motion:reduce){main>*{animation:none}}
 </style>
 </head>
