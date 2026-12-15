@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#262829">
+<title>Happy Holidays</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy Holidays">
+<meta property="og:description" content="A little holiday card, just for you.">
+<meta property="og:url" content="__SITE__">
+<meta property="og:image" content="__SITE__assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Happy Holidays">
+<meta name="twitter:description" content="A little holiday card, just for you.">
+<meta name="twitter:image" content="__SITE__assets/og.png">
+<script>document.documentElement.className="js"</script>
+<style>
+@font-face{font-family:"Josefin Sans";font-weight:100 700;src:url(assets/JosefinSans.ttf) format("truetype")}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:"Josefin Sans",system-ui,sans-serif;color:#d6b96f;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .02' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .55 -.15'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23n)'/%3E%3C/svg%3E"),
+  radial-gradient(ellipse at 50% 35%,#5a5d5e 0%,#3b3d3f 55%,#262829 100%);
+ background-blend-mode:soft-light,normal}
+.card{position:relative;width:min(88vw,calc(88svh*800/1120));aspect-ratio:800/1120;container-type:inline-size;perspective:2200px;cursor:pointer;outline:0}
+.card:focus-visible{outline:2px solid #d6b96f;outline-offset:6px}
+.face{position:absolute;inset:0;filter:drop-shadow(0 .6cqw 1cqw rgba(0,0,0,.35)) drop-shadow(0 3cqw 5cqw rgba(0,0,0,.45))}
+.face>img,.art{position:absolute;inset:0;width:100%;height:100%;display:block}
+.front{transform-origin:0 50%;backface-visibility:hidden;transition:transform 2.2s cubic-bezier(.5,0,.25,1),opacity .5s linear 1.7s}
+.open .front{transform:rotateY(-172deg);opacity:0;pointer-events:none}
+.page{opacity:0;transition:opacity .9s ease 1s}
+.open .page{opacity:1}
+.txt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:40%}
+.cover .to{font-size:3.6cqw;letter-spacing:.06em;color:#c9a85c;margin-bottom:2.6cqw;text-wrap:balance}
+.cover h1{font-weight:600;font-size:4.7cqw;line-height:1.55;letter-spacing:.3em;margin-right:-.3em;text-transform:uppercase}
+.cover h1.long{font-size:4.1cqw}
+.page{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 16cqw}
+.page .to{font-size:4.8cqw;letter-spacing:.06em;margin-bottom:5cqw;text-wrap:balance}
+.page .msg{font-size:5.1cqw;line-height:1.55;letter-spacing:.02em;margin-bottom:7cqw;text-wrap:balance}
+.page .sign{font-size:3.4cqw;letter-spacing:.28em;line-height:2;text-transform:uppercase;font-weight:600}
+.shimmer{position:absolute;inset:2%;pointer-events:none;opacity:0;mix-blend-mode:screen;
+ background:linear-gradient(105deg,transparent 38%,rgba(255,232,160,.42) 50%,transparent 62%) 130% 0/260% 100% no-repeat}
+
+/* line drawing: only when JS is on, so the card is never blank without it */
+.js .ln{stroke-dasharray:1 1.01;stroke-dashoffset:1}
+.js .dia,.js .txt{opacity:0}
+.go .ln{animation:draw 1.6s ease-out var(--d,0s) forwards}
+.go .dia{animation:show .9s ease-out calc(var(--d,0s) + 1.2s) forwards}
+.go .txt{animation:show 1.4s ease 3s forwards}
+.go .shimmer{animation:shim 3s ease-in-out 4s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes show{to{opacity:1}}
+@keyframes shim{0%{opacity:0;background-position:130% 0}12%{opacity:1}88%{opacity:1}100%{opacity:0;background-position:-30% 0}}
+
+/* reduce motion (or #open for testing): everything drawn, no movement */
+.still .ln{animation:none;stroke-dasharray:none;stroke-dashoffset:0}
+.still .dia,.still .txt{animation:none;opacity:1}
+.still .shimmer{display:none}
+.still .front,.still .page{transition:none}
+.still .open .front{transform:none;visibility:hidden}
+@media(prefers-reduced-motion:reduce){
+ .ln{animation:none!important;stroke-dasharray:none!important;stroke-dashoffset:0!important}
+ .dia,.txt{animation:none!important;opacity:1!important}
+ .shimmer{display:none}
+ .front,.page{transition:none!important}
+ .open .front{transform:none;visibility:hidden}
+}
+</style>
+</head>
+<body>
+<div class="card" id="card" role="button" tabindex="0" aria-label="Open the card">
+  <div class="face inside">
+    <img src="assets/card-inside.svg" alt="">
+    <div class="page">
+      <p class="to" id="to2"></p>
+      <p class="msg" id="msg"></p>
+      <p class="sign" id="sign"></p>
+    </div>
+  </div>
+  <div class="face front">
+    __CARD_SVG__
+    <div class="txt cover">
+      <p class="to" id="to"></p>
+      <h1 id="h"></h1>
+    </div>
+    <div class="shimmer"></div>
+  </div>
+</div>
+<script src="assets/texts.js"></script>
+<script>
+(function(){
+  var r=readParams(location.search),X=TEXTS[r.l][r.t],$=function(i){return document.getElementById(i)};
+  document.documentElement.lang=r.l;document.title=X.title;
+  // textContent / text nodes only: a name can never inject markup
+  var hi=X.hi(r.n);$("to").textContent=hi;$("to2").textContent=hi;
+  var words=X.h.split(" "),h=$("h");
+  words.forEach(function(w,i){if(i)h.appendChild(document.createElement("br"));h.appendChild(document.createTextNode(w))});
+  if(Math.max.apply(null,words.map(function(w){return w.length}))>8)h.className="long";
+  $("msg").textContent=X.m;
+  var s=$("sign");X.s.forEach(function(t,i){if(i)s.appendChild(document.createElement("br"));s.appendChild(document.createTextNode(t))});
+
+  var card=$("card"),root=document.documentElement,
+      reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,timer;
+  function toggle(){clearTimeout(timer);card.classList.toggle("open");card.setAttribute("aria-label",card.classList.contains("open")?"Close the card":"Open the card")}
+  card.addEventListener("click",toggle);
+  card.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();toggle()}});
+
+  if(location.hash==="#open"){root.classList.add("still");card.classList.add("open")}
+  else if(reduce||location.hash==="#still"){root.classList.add("still")}
+  else{
+    (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
+      root.classList.add("go");
+      timer=setTimeout(function(){card.classList.add("open")},7600); // draw, shimmer, then the card opens
+    });
+  }
+})();
+</script>
+</body>
+</html>
