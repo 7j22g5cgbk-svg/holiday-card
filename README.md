@@ -1,0 +1,42 @@
+# Holiday card 2026
+
+A holiday e-card: one link per person, a gold-on-green Art Deco card that draws itself, then opens.
+
+## Link options
+
+`https://YOUR-NAME.github.io/holiday-card/?n=Anna&l=de&t=client`
+
+| Part | Values | If missing |
+|---|---|---|
+| `n` name | any text (ü, é, apostrophes, spaces are fine) | "Hello," |
+| `l` language | `en`, `de` | `en` |
+| `t` tone | `friend`, `client` | neutral text |
+
+No tracking, no cookies, no analytics. Names live only in the link.
+
+## Put it online (GitHub Pages), step by step
+
+You need a free GitHub account. The site is public, so never put real names or numbers in this folder
+(`recipients.csv` and `links.csv` are ignored by Git on purpose).
+
+1. In GitHub Desktop: **File > Add Local Repository**, choose `~/Projekte/holiday-card`.
+2. Click **Publish repository**. Name: `holiday-card`. Untick "Keep this code private" (free Pages needs a public repo). Publish.
+3. On github.com open the new repository: **Settings > Pages**. Under "Build and deployment" choose **Deploy from a branch**, branch **main**, folder **/ (root)**, **Save**.
+4. Wait 1 to 2 minutes. The page shows your address: `https://YOUR-NAME.github.io/holiday-card/`.
+5. Back in Terminal, put that address into the files (replace the address with yours):
+   `cd ~/Projekte/holiday-card && python3 tools/set_site.py https://YOUR-NAME.github.io/holiday-card/`
+6. In GitHub Desktop: tick the changed files (`site.txt`, `index.html`, `email-snippet.html`), write a message such as "Set site address", **Commit to main**, then **Push origin**. Wait 1 to 2 minutes again.
+7. Check: open `https://YOUR-NAME.github.io/holiday-card/assets/og.png` in a browser. The card picture must show.
+8. Send yourself one link in WhatsApp first: `https://YOUR-NAME.github.io/holiday-card/?n=Test&l=en&t=friend`. The preview picture appears after a few seconds. If WhatsApp shows an old or empty preview, add `&v=2` to the link; WhatsApp remembers previews.
+
+## Send to everyone
+
+1. Copy `recipients.example.csv` to `recipients.csv` and fill in: name, language (`en`/`de`), tone (`friend`/`client`), channel (just a note for you).
+2. `python3 tools/make_links.py` prints one personal link per line and writes `links.csv`.
+3. Paste each link into WhatsApp, SMS or email. For email, use `email-snippet.html`: replace `{{LINK}}` with the person's link.
+4. No link at hand (or no internet)? Attach `assets/card-en.png` or `assets/card-de.png` (cover) or the `-inside` versions (message).
+
+## Change the wording or look
+
+- Wording and your name: `assets/texts.js` (change `FROM` for the sign-off).
+- Card artwork: `python3 tools/make_card.py` then `python3 tools/build_page.py` and `python3 tools/compose.py`.
