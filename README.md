@@ -40,3 +40,12 @@ You need a free GitHub account. The site is public, so never put real names or n
 
 - Wording and your name: `assets/texts.js` (change `FROM` for the sign-off).
 - Card artwork: `python3 tools/make_card.py` then `python3 tools/build_page.py` and `python3 tools/compose.py`.
+
+## Safety guard
+
+`tools/guard.sh` checks every commit and every push and stops them if they would publish something private:
+real recipient lists (`recipients.csv`, `links.csv`), keys and passwords, email addresses, phone numbers,
+computer paths, files larger than 2 MB, files outside the publish list, and a git email that is not a no-reply address.
+It is switched on by `sh tools/install_hook.sh` (already done on this Mac; repeat it if you copy the repository to another computer).
+Do not tick "bypass commit hooks" in GitHub Desktop. The push check still runs, but the commit check would be skipped.
+If the guard blocks a file you really want to publish, add its path to the list in `tools/guard.sh`.
