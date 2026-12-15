@@ -13,6 +13,8 @@ var TEXTS={
     both:{h:"Schöne Feiertage",m:"Und ein gutes neues Jahr.",s:[FROM],hi:function(n){return n?"Hallo "+n+",":"Hallo,"},title:"Schöne Feiertage"}
   }
 };
+// Default text (no ?t=) is the friend text (option 2).
+TEXTS.en.both=TEXTS.en.friend;TEXTS.de.both=TEXTS.de.friend;
 // Reads ?l= ?t= ?n= ; unknown values fall back to en / both / no name.
 function readParams(q){
   var p=new URLSearchParams(q),l=(p.get("l")||"").toLowerCase(),t=(p.get("t")||"").toLowerCase();
