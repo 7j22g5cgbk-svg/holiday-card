@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Holiday Cards</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:"Source Sans 3";font-weight:400;src:url(/assets/SourceSans3-Regular.ttf)}
+@font-face{font-family:"Source Sans 3";font-weight:600;src:url(/assets/SourceSans3-Semibold.ttf)}
+:root{--green:#1E4636;--green2:#2E6650;--gold:#C9A85C;--gold-l:#F2DFA3;--ink:#16241d;--mute:#6b7a72;--line:#dfe5e2;--bg:#f4f6f5}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.4 "Source Sans 3",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--green);color:var(--gold-l);padding:22px 36px 0;border-bottom:3px solid var(--gold)}
+.top{display:flex;align-items:center;gap:18px;padding-bottom:16px}
+.fan{width:46px;height:46px;flex:none}
+h1{margin:0;font-weight:600;font-size:26px;letter-spacing:.2px}
+.sub{color:#b9cbc2;font-size:14px}
+.top .sp{flex:1}
+.btn{font:600 14px "Source Sans 3",sans-serif;border:1px solid var(--gold);background:transparent;color:var(--gold-l);padding:8px 14px;border-radius:3px;cursor:pointer}
+.btn.fill{background:var(--gold);color:var(--green)}
+.tabs{display:flex;gap:4px}
+.tabs button{font:600 14px "Source Sans 3",sans-serif;border:0;background:transparent;color:#b9cbc2;padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px}
+.tabs button.on{color:var(--gold-l);border-bottom-color:var(--gold-l)}
+.tabs i{font-style:normal;opacity:.7;margin-left:4px;font-weight:400}
+.banner{margin:0;padding:9px 36px;font-size:14px;background:#fff3d6;color:#6a4b00;border-bottom:1px solid #ead9a6;display:none}
+.banner.red{background:#fde6e3;color:#8a1c12;border-color:#f1b9b2}
+main{padding:20px 36px 60px}
+.row{display:grid;grid-template-columns:minmax(220px,1.3fr) 150px 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.who b{font-weight:600;font-size:18px}
+.meta{color:var(--mute);font-size:14px;margin-top:2px}
+.act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.act button{font:600 14px "Source Sans 3",sans-serif;padding:8px 13px;border-radius:3px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
+.act button.wa{background:var(--green);color:#fff}
+.act button.done{border-color:var(--gold);background:var(--gold-l);color:#4a3a10}
+.state{font-size:14px;color:var(--mute)}
+.state.s{color:var(--green2);font-weight:600}
+.row.sent{opacity:.5;filter:grayscale(1)}
+.row.sent .state{color:var(--mute)}
+footer{margin-top:22px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header>
+  <div class="top">
+    <svg class="fan" viewBox="0 0 48 48" fill="none" stroke="#C9A85C" stroke-width="1.6"><path d="M24 44 4 18M24 44 12 11M24 44 24 8M24 44 36 11M24 44 44 18"/><path d="M4 18Q24-4 44 18"/><path d="M9 21Q24 6 39 21"/><circle cx="24" cy="44" r="2.2" fill="#C9A85C"/></svg>
+    <div><h1>Holiday Cards</h1><div class="sub">Everything stays on this Mac. Nothing is sent for you.</div></div>
+    <span class="sp"></span>
+    <button class="btn">Messages</button>
+    <button class="btn fill">Add person</button>
+  </div>
+  <div class="tabs"><button class="on">All<i>3</i></button><button>Not yet sent<i>2</i></button><button>WhatsApp<i>2</i></button><button>Email<i>1</i></button></div>
+</header>
+<div class="banner red" id="b"></div>
+<main id="list"></main>
+<script>
+// STEP 1 mock: fake people only.
+var P=[
+ {n:"Jan",l:"EN",t:"Friend",c:"WhatsApp",s:""},
+ {n:"Herr Dr. Müller",l:"DE",t:"Client",c:"Email",s:""},
+ {n:"Chloé O’Neil-Dupont",l:"EN",t:"Client",c:"WhatsApp",s:"14 Dec 2026"}];
+document.getElementById("list").innerHTML=P.map(function(p){
+ return '<div class="row'+(p.s?' sent':'')+'"><div class="who"><b>'+p.n+'</b><div class="meta">'+p.l+' · '+p.t+' · '+p.c+'</div></div>'
+ +'<div class="state'+(p.s?'':' s')+'">'+(p.s?'Sent '+p.s:'Not yet sent')+'</div>'
+ +'<div class="act"><button>Preview</button><button class="wa">WhatsApp</button><button>Email</button><button>Copy</button><button class="done">Mark as sent</button></div></div>'}).join("")
+ +'<footer>3 people · 2 not yet sent · recipients.csv</footer>';
+</script></body></html>
