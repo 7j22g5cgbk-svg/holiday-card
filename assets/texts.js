@@ -4,12 +4,12 @@ var FROM="Nicole";
 var TEXTS={
   en:{
     friend:{h:"Happy Holidays",m:"May the days ahead be calm, bright and full of good people.",s:["Warm wishes,",FROM],hi:function(n){return n?"Dear "+n+",":"Hello,"},title:"Happy Holidays"},
-    client:{h:"Season’s Greetings",m:"Thank you for your trust and our work together this year.",s:["Warm regards,",FROM],hi:function(n){return n?"Dear "+n+",":"Hello,"},title:"Season’s Greetings"},
+    client:{h:"Season’s Greetings",m:"Thank you for your trust and the inspiring exchange this year. Wishing you and your loved ones a peaceful holiday season.",s:["Warm wishes,",FROM],hi:function(n){return n?"Dear "+n+",":"Hello,"},title:"Season’s Greetings"},
     both:{h:"Happy Holidays",m:"And a Happy New Year.",s:[FROM],hi:function(n){return n?"Dear "+n+",":"Hello,"},title:"Happy Holidays"}
   },
   de:{
     friend:{h:"Schöne Feiertage",m:"Mögen die kommenden Tage ruhig, hell und voller guter Menschen sein.",s:["Herzlich,",FROM],hi:function(n){return n?"Hallo "+n+",":"Hallo,"},title:"Schöne Feiertage"},
-    client:{h:"Frohe Festtage",m:"Herzlichen Dank für Ihr Vertrauen und die gute Zusammenarbeit in diesem Jahr.",s:["Mit besten Grüssen,",FROM],hi:function(n){return n?"Guten Tag "+n+",":"Guten Tag,"},title:"Frohe Festtage"},
+    client:{h:"Frohe Festtage",m:"Herzlichen Dank für Ihr Vertrauen und den inspirierenden Austausch in diesem Jahr. Ich wünsche Ihnen und Ihren Liebsten erholsame Festtage.",s:["Herzliche Grüsse,",FROM],hi:function(n){if(!n)return "Guten Tag,";if(/^Frau /.test(n))return "Liebe "+n+",";if(/^Herr /.test(n))return "Lieber "+n+",";return "Guten Tag "+n+","},title:"Frohe Festtage"},
     both:{h:"Schöne Feiertage",m:"Und ein gutes neues Jahr.",s:[FROM],hi:function(n){return n?"Hallo "+n+",":"Hallo,"},title:"Schöne Feiertage"}
   }
 };
