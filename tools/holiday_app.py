@@ -102,6 +102,14 @@ def site_status():
     except Exception as e: return {'site': site, 'warn': f'The live site cannot be reached ({type(e).__name__}). Check your internet or GitHub Pages.'}
     return {'site': site, 'warn': ''}
 
+def open_url(kind, subject, text):
+    q = urllib.parse.quote
+    if kind == 'whatsapp': app, url = 'WhatsApp', 'whatsapp://send?text=' + q(text, safe='')
+    else: app, url = 'Mail', 'mailto:?subject=' + q(subject, safe='') + '&body=' + q(text, safe='')
+    if os.environ.get('HC_DRYRUN'): return url  # tests: show the address, open nothing
+    subprocess.run(['open', '-a', app, url])
+    return url
+
 def state():
     s = site_status()
     return {'people': load_people(), 'messages': load_msgs(), 'site': s['site'], 'siteWarn': s['warn'],
@@ -130,6 +138,8 @@ class H(BaseHTTPRequestHandler):
         data = json.loads(self.rfile.read(int(self.headers.get('Content-Length', 0))) or b'{}')
         if self.path == '/api/people': save_people(data['people']); return self.send(200, {'ok': 1})
         if self.path == '/api/messages': save_msgs(data['messages']); return self.send(200, {'ok': 1})
+        if self.path == '/api/open':  # opens WhatsApp or Apple Mail with text pre-filled; never sends
+            url = open_url(data['kind'], data.get('subject', ''), data['text']); return self.send(200, {'url': url})
         if self.path == '/api/quit':
             self.send(200, {'ok': 1}); os._exit(0)
         self.send(404, {'error': 'not found'})

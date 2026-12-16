@@ -13,18 +13,20 @@ header{background:var(--green);color:var(--gold-l);padding:22px 36px 0;border-bo
 h1{margin:0;font-weight:600;font-size:26px;letter-spacing:.2px}
 .sub{color:#b9cbc2;font-size:14px}
 .top .sp{flex:1}
+button{font-family:inherit}
 .btn{font:600 14px "Source Sans 3",sans-serif;border:1px solid var(--gold);background:transparent;color:var(--gold-l);padding:8px 14px;border-radius:3px;cursor:pointer}
 .btn.fill{background:var(--gold);color:var(--green)}
 .tabs{display:flex;gap:4px}
 .tabs button{font:600 14px "Source Sans 3",sans-serif;border:0;background:transparent;color:#b9cbc2;padding:10px 16px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-3px}
 .tabs button.on{color:var(--gold-l);border-bottom-color:var(--gold-l)}
 .tabs i{font-style:normal;opacity:.7;margin-left:4px;font-weight:400}
-.banner{margin:0;padding:9px 36px;font-size:14px;background:#fff3d6;color:#6a4b00;border-bottom:1px solid #ead9a6;display:none}
-.banner.red{background:#fde6e3;color:#8a1c12;border-color:#f1b9b2}
-main{padding:20px 36px 60px}
-.row{display:grid;grid-template-columns:minmax(220px,1.3fr) 150px 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.banner{padding:10px 36px;font-size:15px;background:#fff3d6;color:#6a4b00;border-bottom:1px solid #ead9a6}
+.banner.red{background:#c62d1f;color:#fff;font-weight:600}
+main{padding:12px 36px 60px}
+.row{display:grid;grid-template-columns:minmax(220px,1.3fr) 130px 1fr;align-items:center;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
 .who b{font-weight:600;font-size:18px}
 .meta{color:var(--mute);font-size:14px;margin-top:2px}
+.meta a{color:var(--green2);cursor:pointer;margin-left:10px;text-decoration:underline}
 .act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .act button{font:600 14px "Source Sans 3",sans-serif;padding:8px 13px;border-radius:3px;border:1px solid var(--green);background:#fff;color:var(--green);cursor:pointer}
 .act button.wa{background:var(--green);color:#fff}
@@ -32,30 +34,106 @@ main{padding:20px 36px 60px}
 .state{font-size:14px;color:var(--mute)}
 .state.s{color:var(--green2);font-weight:600}
 .row.sent{opacity:.5;filter:grayscale(1)}
-.row.sent .state{color:var(--mute)}
+.empty{padding:40px 0;color:var(--mute)}
 footer{margin-top:22px;color:var(--mute);font-size:13px}
+dialog{border:0;border-radius:4px;padding:26px 28px;width:min(560px,92vw);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(22,36,29,.5)}
+dialog h2{margin:0 0 14px;font-size:22px;font-weight:600;color:var(--green)}
+label{display:block;font-size:14px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;font:16px "Source Sans 3",sans-serif;padding:8px 10px;border:1px solid #bcc8c2;border-radius:3px;background:#fff}
+textarea{min-height:70px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dact{display:flex;gap:10px;margin-top:20px;justify-content:flex-end}
+.dact .btn{color:var(--green);border-color:var(--green)}
+.dact .btn.fill{background:var(--green);color:#fff}
+.dact .btn.del{margin-right:auto;color:#a32217;border-color:#a32217}
+.grp{border-top:1px solid var(--line);margin-top:14px;padding-top:6px;font-weight:600;color:var(--green)}
 </style></head><body>
 <header>
   <div class="top">
     <svg class="fan" viewBox="0 0 48 48" fill="none" stroke="#C9A85C" stroke-width="1.6"><path d="M24 44 4 18M24 44 12 11M24 44 24 8M24 44 36 11M24 44 44 18"/><path d="M4 18Q24-4 44 18"/><path d="M9 21Q24 6 39 21"/><circle cx="24" cy="44" r="2.2" fill="#C9A85C"/></svg>
     <div><h1>Holiday Cards</h1><div class="sub">Everything stays on this Mac. Nothing is sent for you.</div></div>
     <span class="sp"></span>
-    <button class="btn">Messages</button>
-    <button class="btn fill">Add person</button>
+    <button class="btn" id="bmsg">Messages</button>
+    <button class="btn fill" id="badd">Add person</button>
   </div>
-  <div class="tabs"><button class="on">All<i>3</i></button><button>Not yet sent<i>2</i></button><button>WhatsApp<i>2</i></button><button>Email<i>1</i></button></div>
+  <div class="tabs" id="tabs"></div>
 </header>
-<div class="banner red" id="b"></div>
+<div id="banners"></div>
 <main id="list"></main>
+
+<dialog id="dp"><form method="dialog" id="fp">
+  <h2 id="dpt">Add person</h2>
+  <label>Name as greeted (e.g. Jan, Herr Dr. Meier)</label><input id="f_name" required>
+  <div class="two"><div><label>Language</label><select id="f_language"><option value="en">English</option><option value="de">Deutsch</option></select></div>
+  <div><label>Tone</label><select id="f_tone"><option value="friend">Friend</option><option value="client">Client</option></select></div></div>
+  <div class="two"><div><label>Channel</label><select id="f_channel"><option value="whatsapp">WhatsApp</option><option value="email">Email</option><option value="">Other</option></select></div>
+  <div><label>Sent (date, empty = not sent)</label><input id="f_sent" placeholder="2026-12-16"></div></div>
+  <div class="dact"><button type="button" class="btn del" id="pdel">Delete</button><button type="button" class="btn" id="pcancel">Cancel</button><button class="btn fill" id="psave">Save</button></div>
+</form></dialog>
+
+<dialog id="dm"><form method="dialog">
+  <h2>Covering messages</h2>
+  <div style="color:var(--mute);font-size:14px">{name} becomes the person's name. The link is added under the text.</div>
+  <div id="mbody"></div>
+  <div class="dact"><button type="button" class="btn" id="mcancel">Cancel</button><button class="btn fill" id="msave">Save</button></div>
+</form></dialog>
+
 <script>
-// STEP 1 mock: fake people only.
-var P=[
- {n:"Jan",l:"EN",t:"Friend",c:"WhatsApp",s:""},
- {n:"Herr Dr. Müller",l:"DE",t:"Client",c:"Email",s:""},
- {n:"Chloé O’Neil-Dupont",l:"EN",t:"Client",c:"WhatsApp",s:"14 Dec 2026"}];
-document.getElementById("list").innerHTML=P.map(function(p){
- return '<div class="row'+(p.s?' sent':'')+'"><div class="who"><b>'+p.n+'</b><div class="meta">'+p.l+' · '+p.t+' · '+p.c+'</div></div>'
- +'<div class="state'+(p.s?'':' s')+'">'+(p.s?'Sent '+p.s:'Not yet sent')+'</div>'
- +'<div class="act"><button>Preview</button><button class="wa">WhatsApp</button><button>Email</button><button>Copy</button><button class="done">Mark as sent</button></div></div>'}).join("")
- +'<footer>3 people · 2 not yet sent · recipients.csv</footer>';
+var S={people:[],messages:{},site:"",filter:"all",edit:-1};
+var LN={en:"EN",de:"DE"},TN={friend:"Friend",client:"Client"},CN={whatsapp:"WhatsApp",email:"Email"};
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function post(u,d){return fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)}).then(function(r){return r.json()})}
+function load(){return fetch("/api/state").then(function(r){return r.json()}).then(function(s){S.people=s.people;S.messages=s.messages;S.site=s.site;S.siteWarn=s.siteWarn;S.privacy=s.privacy;S.csvExists=s.csvExists;render()})}
+function save(){return post("/api/people",{people:S.people})}
+function link(p){var q=[];if(p.name)q.push("n="+encodeURIComponent(p.name));q.push("l="+p.language);q.push("t="+p.tone);
+ return S.site+(S.site.slice(-1)==="/"?"":"/")+"?"+q.join("&")}
+function msg(p){var m=S.messages[p.language][p.tone];var b=m.body.replace(" {name}",p.name?" "+p.name:"").replace("{name}",p.name);
+ return {subject:m.subject,text:b+"\n"+link(p)}}
+function today(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function vis(p){var f=S.filter;return f==="all"||(f==="open"&&!p.sent)||(f==="whatsapp"&&p.channel==="whatsapp")||(f==="email"&&p.channel==="email")}
+function render(){
+ var b="";
+ (S.privacy||[]).forEach(function(x){b+='<div class="banner red">Privacy warning: '+esc(x)+'</div>'});
+ if(S.siteWarn)b+='<div class="banner">'+esc(S.siteWarn)+'</div>';
+ if(!S.csvExists)b+='<div class="banner">recipients.csv not found. Add a person to create it.</div>';
+ $("banners").innerHTML=b;
+ var P=S.people,n=function(f){return P.filter(function(p){return f==="all"||(f==="open"&&!p.sent)||p.channel===f}).length};
+ $("tabs").innerHTML=[["all","All"],["open","Not yet sent"],["whatsapp","WhatsApp"],["email","Email"]].map(function(t){
+  return '<button data-f="'+t[0]+'"'+(S.filter===t[0]?' class="on"':'')+'>'+t[1]+'<i>'+n(t[0])+'</i></button>'}).join("");
+ var h=P.map(function(p,i){if(!vis(p))return "";
+  return '<div class="row'+(p.sent?' sent':'')+'"><div class="who"><b>'+esc(p.name||"(no name)")+'</b><div class="meta">'+LN[p.language]+' · '+TN[p.tone]+' · '+esc(CN[p.channel]||p.channel||"other")+'<a data-a="edit" data-i="'+i+'">Edit</a></div></div>'
+  +'<div class="state'+(p.sent?'':' s')+'">'+(p.sent?'Sent '+esc(p.sent):'Not yet sent')+'</div>'
+  +'<div class="act"><button data-a="prev" data-i="'+i+'">Preview</button><button class="wa" data-a="wa" data-i="'+i+'">WhatsApp</button><button data-a="mail" data-i="'+i+'">Email</button><button data-a="copy" data-i="'+i+'">Copy</button><button class="done" data-a="sent" data-i="'+i+'">'+(p.sent?'Undo sent':'Mark as sent')+'</button></div></div>'}).join("");
+ $("list").innerHTML=(h||'<div class="empty">Nobody here yet.</div>')+'<footer>'+P.length+' people · '+n("open")+' not yet sent · recipients.csv</footer>';
+}
+document.addEventListener("click",function(e){
+ var t=e.target.closest("[data-f],[data-a]");if(!t)return;
+ if(t.dataset.f){S.filter=t.dataset.f;return render()}
+ var i=+t.dataset.i,p=S.people[i],a=t.dataset.a;
+ if(a==="edit")return openP(i);
+ if(!S.site&&a!=="sent")return alert("site.txt is missing, so no link can be built.");
+ if(a==="prev")window.open(link(p),"_blank");
+ if(a==="wa")post("/api/open",{kind:"whatsapp",text:msg(p).text});
+ if(a==="mail"){var m=msg(p);post("/api/open",{kind:"mail",subject:m.subject,text:m.text})}
+ if(a==="copy")navigator.clipboard.writeText(msg(p).text).then(function(){t.textContent="Copied";setTimeout(render,1200)});
+ if(a==="sent"){p.sent=p.sent?"":today();save().then(render)}
+});
+function openP(i){S.edit=i;var p=i<0?{name:"",language:"en",tone:"friend",channel:"whatsapp",sent:""}:S.people[i];
+ $("dpt").textContent=i<0?"Add person":"Edit person";
+ ["name","language","tone","channel","sent"].forEach(function(k){$("f_"+k).value=p[k]});
+ $("pdel").style.display=i<0?"none":"";$("dp").showModal()}
+$("badd").onclick=function(){openP(-1)};
+$("pcancel").onclick=function(){$("dp").close()};
+$("fp").onsubmit=function(){var p={};["name","language","tone","channel","sent"].forEach(function(k){p[k]=$("f_"+k).value.trim()});
+ if(S.edit<0)S.people.push(p);else S.people[S.edit]=p;save().then(render)};
+$("pdel").onclick=function(){var p=S.people[S.edit];if(confirm("Delete "+p.name+"? A dated backup of the file is kept.")){S.people.splice(S.edit,1);$("dp").close();save().then(render)}};
+$("bmsg").onclick=function(){
+ var h="";["en","de"].forEach(function(l){["friend","client"].forEach(function(t){var m=S.messages[l][t];
+  h+='<div class="grp">'+(l==="en"?"English":"Deutsch")+' · '+TN[t]+'</div><label>Subject (email)</label><input data-m="'+l+'.'+t+'.subject" value="'+esc(m.subject)+'"><label>Message</label><textarea data-m="'+l+'.'+t+'.body">'+esc(m.body)+'</textarea>'})});
+ $("mbody").innerHTML=h;$("dm").showModal()};
+$("mcancel").onclick=function(){$("dm").close()};
+$("dm").onsubmit=function(){document.querySelectorAll("[data-m]").forEach(function(el){var k=el.dataset.m.split(".");S.messages[k[0]][k[1]][k[2]]=el.value});post("/api/messages",{messages:S.messages})};
+load();
 </script></body></html>
