@@ -5,3 +5,6 @@ reference/
 recipients.csv
 links.csv
 recipients.numbers
+*.numbers
+messages.json
+.holiday-app.log
